@@ -81,7 +81,7 @@ input[type=range]{width:100%;accent-color:var(--v);min-height:44px;margin:0}
 .fld label,.fld>.lbl{font-weight:700;font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .row input[type=text]{flex:1 1 10em;width:auto}
-.panel{background:var(--pan);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),var(--shadow)}
 .rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin-bottom:12px}
 .new{animation:enter .45s var(--spring)}
 @keyframes enter{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
@@ -175,7 +175,7 @@ input[type=range]{width:100%;accent-color:var(--v);min-height:44px;margin:0}
 .dot i{display:block;width:8px;height:8px;border-radius:4px;background:var(--line);transition:width .3s var(--ease),background-color .3s}
 .dot.ok i{background:var(--mute)}
 .dot.on i{width:22px;background:var(--v)}
-.card{scroll-snap-align:center;scroll-snap-stop:always;display:grid;align-content:start;gap:12px;padding:18px;border-radius:22px;border:1px solid color-mix(in srgb,var(--k) 38%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--k) 12%,var(--pan)),var(--pan) 170px);box-shadow:var(--shadow);transition:--k .45s,border-color .45s}
+.card{scroll-snap-align:center;scroll-snap-stop:always;display:grid;align-content:start;gap:12px;padding:20px;border-radius:22px;border:1px solid color-mix(in srgb,var(--k) 38%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--k) 12%,var(--pan)),var(--pan) 170px);box-shadow:var(--shadow);transition:--k .45s,border-color .45s}
 @supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
   .card{animation:focusCard linear both;animation-timeline:view(inline)}
   @keyframes focusCard{0%,6%{opacity:.4;transform:scale(.94)}50%{opacity:1;transform:none}94%,100%{opacity:.4;transform:scale(.94)}}}}
@@ -198,15 +198,15 @@ input[type=range]{width:100%;accent-color:var(--v);min-height:44px;margin:0}
 .ctl .lbl,.ttl2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:800}
 .two-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .two-b>:only-child{grid-column:1/-1}
-.two-b button{min-height:48px;border-radius:14px;padding:0 10px}
+.two-b button{min-height:48px;border-radius:16px;padding:0 10px}
 .pens{display:grid;gap:8px}
 .pens:empty{display:none}
-.pen{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:color-mix(in srgb,var(--j) 15%,var(--pan2));border:1px solid color-mix(in srgb,var(--j) 45%,transparent);border-radius:14px;padding:8px 8px 8px 12px}
+.pen{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:color-mix(in srgb,var(--j) 15%,var(--pan2));border:1px solid color-mix(in srgb,var(--j) 45%,transparent);border-radius:16px;padding:10px 10px 10px 14px}
 .pen .ptx{display:grid;font-weight:600;font-size:15px;line-height:1.35;transition:opacity .3s}
 .pen .ptx small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--j)}
 .pen.done .ptx{opacity:.55;text-decoration:line-through}
 .pen button{min-height:40px;padding:0 12px;font-size:14px}
-.livebox{border-radius:16px;padding:12px 14px;background:var(--pan2);border:1px solid var(--line);display:grid;gap:2px;transition:background-color .4s,border-color .4s}
+.livebox{border-radius:16px;padding:14px 16px;background:var(--pan2);border:1px solid var(--line);display:grid;gap:2px;transition:background-color .4s,border-color .4s}
 .livebox .eyebrow{color:var(--mute)}
 .livebox p{font-weight:700}
 .livebox.z1{border-color:color-mix(in srgb,var(--b) 55%,var(--line))}
@@ -346,7 +346,7 @@ details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
 details[open]>.dbody{animation:enter .35s var(--ease)}
 .dbody{display:grid;gap:12px;padding-top:6px}
 .plist2{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.prow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;background:var(--pan2);border-radius:14px;padding:10px;margin:0}
+.prow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;background:var(--pan2);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0}
 .plet{font:24px/1 var(--display);color:var(--v);width:1.2em;text-align:center;padding-top:11px}
 .pf{display:grid;gap:8px}
 .pf .row{justify-content:space-between}
@@ -359,7 +359,7 @@ details[open]>.dbody{animation:enter .35s var(--ease)}
 .code{display:grid;text-align:right;gap:2px}
 .code b{font:36px/1 var(--display);letter-spacing:.1em;color:var(--v);user-select:all;-webkit-user-select:all}
 .mlist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.mlist li{display:grid;grid-template-columns:auto 40px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pan2);border-radius:14px;padding:8px 12px;margin:0}
+.mlist li{display:grid;grid-template-columns:auto 40px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pan2);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:0}
 .mlist li.me{box-shadow:inset 0 0 0 2px var(--v)}
 .mlist li.empty{display:block;color:var(--mute)}
 .mlist .mug{width:40px;height:auto;display:block}
@@ -400,7 +400,7 @@ details[open]>.dbody{animation:enter .35s var(--ease)}
 .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 #chg{margin-top:6px}
 .plist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pan2);border-radius:14px;padding:10px 10px 10px 14px;margin:0}
+.plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pan2);border:1px solid var(--line);border-radius:16px;padding:10px 10px 10px 14px;margin:0}
 .plist .tx{transition:opacity .3s}
 .plist li.done .tx{opacity:.55;text-decoration:line-through}
 .plist button{min-height:40px;font-size:14px}
@@ -411,7 +411,7 @@ details[open]>.dbody{animation:enter .35s var(--ease)}
 @media(min-width:900px){.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 .two .panel,.sos{display:grid;gap:12px}
 .rules li::marker{font-family:var(--display);color:var(--v)}
-.sos{background:var(--deep);border:1px solid var(--red);border-radius:20px;padding:20px}
+.sos{background:var(--deep);border:1px solid var(--red);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
 .nums{display:flex;flex-wrap:wrap;gap:12px 32px}
 .nums div{display:grid}
 .num{font:46px/1 var(--display);color:var(--j);white-space:nowrap;text-decoration:none}
@@ -606,6 +606,7 @@ details[open]>.dbody{animation:enter .35s var(--ease)}
         <ol class="rules">
           <li>Nepopijeno piće ili pao challenge znači <b>jednu kaznu</b>. Stranica je izvlači nasumično.</li>
           <li>Kazna se odrađuje do kraja sljedeće birtije. Ekipa sudi, žalbe se ne primaju.</li>
+          <li>Sve kazne moraju biti odrađene prije polaska kući.</li>
           <li><b>Kazna nikad nije piće.</b> Nikad, ni "samo jedno kratko".</li>
           <li>Sigurnosni izlaz: tko kaže dosta, ili mu procjena pređe 1,4 ‰, dobiva bezalkoholno umjesto piva. To nije preskakanje i ne kažnjava se. Challenge i dalje vrijede.</li>
           <li>Spor oko kazne? Ekipa izvuče jednu ručno.</li>
@@ -615,9 +616,10 @@ details[open]>.dbody{animation:enter .35s var(--ease)}
       <div class="panel">
         <h3>Zlatna pravila</h3>
         <ol class="rules">
+          <li><b>Božićna uniforma.</b> Dolaziš u božićnom džemperu, kapi ili s rogovima i nosiš to cijelu noć. Tko dođe u civilu, dobiva kaznu.</li>
           <li><b>Večera prije polaska.</b> Nešto ozbiljno, s ugljikohidratima i masnoćom. Na pit-stopu u 7. birtiji jede se ponovno.</li>
           <li><b>Jedna birtija, jedno piće.</b> Ništa izvan rute, nema "još jedne dok čekamo".</li>
-          <li><b>Nema ex-anja.</b> Oko 40 minuta po birtiji, piće traje koliko i birtija. Ex je najbrži put do riganja.</li>
+          <li><b>Nema ex-anja.</b> Oko 40 minuta po birtiji, piće traje koliko i birtija. Ex je najbrži put do riganja. Jedina brža birtija je 2., Za šankom: velika unutar 5 minuta, ali i tamo gutljaj po gutljaj.</li>
           <li><b>Parna birtija, čaša vode.</b> 2., 4., 6., 8., 10. i 12.</li>
           <li><b>Nitko nikog ne nagovara.</b> Sigurnosni izlaz je svetinja.</li>
           <li><b>Nitko ne ide kući sam i nitko ne vozi.</b> Taksi, noćni tramvaj ili pješke u paru.</li>
@@ -683,20 +685,20 @@ const BASE=['M','V','J','M','V','J','B','V','J','M','J','M'];
 const SWAPS=[[7,'M'],[4,'M'],[1,'M'],[10,'B'],[8,'B'],[5,'B'],[2,'B'],[11,'B'],[9,'B'],[3,'B'],[0,'B'],[7,'B'],[4,'B'],[1,'B']];
 const CEIL=1.4,BETA=0.15,LET='ABCDEFGHIJKL';
 const CH=[
- {t:'Božićna uniforma',d:'Dolaziš u božićnom džemperu, kapi ili s rogovima i nosiš to cijelu noć. Tko dođe u civilu, dobiva kaznu.'},
  {t:'Naglasak',d:'Cijelu birtiju pričaš s naglaskom koji ti ekipa odabere: Dalmatinac, Zagorac, Slavonac ili Englez.'},
+ {t:'Za šankom',d:'Veliku piješ stojeći za šankom i čaša mora biti prazna unutar 5 minuta. Ne sjedaš i ne odlaziš od šanka dok nije prazna. Gutljaj po gutljaj, ne naiskap. Štoperica je ispod.'},
  {t:'Bez psovki',d:'Ni jedne psovke dok ste ovdje, ni one male. Ekipa je sudac.'},
+ {t:'Nova piva',d:'Naručiš pivu koju nikad prije nisi pio. Ekipa provjerava, a ti joj na kraju daš ocjenu od 1 do 10 i objasniš zašto.'},
  {t:'Slabija ruka',d:'Piće smiješ držati samo slabijom rukom. Dešnjaci lijevom, ljevaci desnom.'},
  {t:'Bez imena',d:'Nitko se ne smije oslovljavati imenom ni nadimkom. Svi su "kolega".'},
- {t:'Mobiteli na stol',d:'Svi mobiteli licem prema dolje. Prvi koji ga dirne pada. Kvačica na ovoj stranici je jedina iznimka.'},
  {t:'Pit-stop',d:'Bezalkoholna birtija. Challenge: svatko nešto pojede (burek, kobasica, pomfri) i popije čašu vode.'},
- {t:'Bez pokazivanja',d:'Zabranjeno pokazivanje prstom. Lakat, nos i brada su dozvoljeni.'},
+ {t:'Mobiteli na stol',d:'Svi mobiteli licem prema dolje. Prvi koji ga dirne pada. Kvačica na ovoj stranici je jedina iznimka.'},
  {t:'Treće lice',d:'O sebi pričaš samo u trećem licu. "Ivek bi sad jednu malu."'},
- {t:'Zamjena',d:'Zamijeni kapu, šal ili jaknu s osobom lijevo od sebe i nosi to do kraja birtije.'},
+ {t:'Velika zamjena',d:'S osobom lijevo od sebe zamijeniš što više odjeće možeš: jaknu, kapu, šal, džemper, majicu, pa i cipele ako stanu. Nosite to do kraja birtije. Tko zadrži nešto svoje što je mogao zamijeniti, pada.'},
  {t:'Zbor',d:'Cijela ekipa naglas otpjeva refren božićne pjesme. Tko samo miče usnama, pada.'},
- {t:'Zadnja zdravica',d:'Svatko kaže zdravicu ekipi, barem dvije rečenice. Sve kazne moraju biti odrađene prije polaska kući.'}
+ {t:'Ja častim',d:'Biraš i plaćaš pivu igraču lijevo od sebe, a on pije što mu odabereš. Biraš vrstu, ne količinu: veličina je ona s njegove kartice, a tko je na sigurnosnom izlazu dobiva bezalkoholno.'}
 ];
-const KAZNE=['10 čučnjeva, odmah i do dna.','Čaša vode naiskap.','Otpjevaj refren božićne pjesme, solo i glasno.','Do sljedeće birtije svaku rečenicu završavaš s "ho ho ho".','Daj barmenu iskren kompliment.','Selfie s nepoznatom osobom koja nosi kapu ili šal.','Ekipa ti bira naglasak do kraja sljedeće birtije.','Ne smiješ sjesti do sljedeće birtije.','Kupi ekipi kikiriki ili čips.','Pitaj stranca za preporuku za sljedeću birtiju.','10 sklekova pred birtijom.','Nosiš nečiju jaknu ili šal do sljedeće birtije.','Pričaš u rimama do sljedeće narudžbe.','15 sekundi plesa uz što god svira.','Fotka s okićenim borom ili adventskom kućicom.','U sljedećoj birtiji ti naručuješ za cijelu ekipu, napamet.'];
+const KAZNE=['10 čučnjeva, odmah i do dna.','Čaša vode naiskap.','Otpjevaj refren božićne pjesme, solo i glasno.','Do sljedeće birtije svaku rečenicu završavaš s "ho ho ho".','Daj barmenu iskren kompliment.','Selfie s nepoznatom osobom koja nosi kapu ili šal.','Ekipa ti bira naglasak do kraja sljedeće birtije.','Ne smiješ sjesti do sljedeće birtije.','Kupi ekipi kikiriki ili čips.','Pitaj stranca za preporuku za sljedeću birtiju.','10 sklekova pred birtijom.','Nosiš nečiju jaknu ili šal do sljedeće birtije.','Pričaš u rimama do sljedeće narudžbe.','15 sekundi plesa uz što god svira.','Fotka s okićenim borom ili adventskom kućicom.','U sljedećoj birtiji ti naručuješ za cijelu ekipu, napamet.','Do sljedeće birtije ne smiješ pokazivati prstom. Lakat, nos i brada su dozvoljeni.'];
 const KEY='bb12-v1';
 const VIEWS=['birtije','ruta','ekipa','profil','pravila'];
 const VT={birtije:'Birtije',ruta:'Ruta',ekipa:'Soba',profil:'Profil',pravila:'Pravila'};
@@ -925,6 +927,7 @@ function build(){
 <div class="ctls">
 <div class="ctl"><span class="lbl">Piće</span><div class="two-b"><button class="tg" data-a="d" data-v="y" data-i="${i}" aria-pressed="false">Popijeno</button><button class="tg no" data-a="d" data-v="n" data-i="${i}" aria-pressed="false">Preskočeno</button></div></div>
 <div class="ctl"><span class="lbl">Challenge</span><div class="two-b"><button class="tg" data-a="c" data-v="y" data-i="${i}" aria-pressed="false">Odrađen</button><button class="tg no" data-a="c" data-v="n" data-i="${i}" aria-pressed="false">Pao</button></div></div>
+${i===1?`<div class="ctl"><span class="lbl">Štoperica</span><div class="two-b"><button class="tg wa" data-a="tmr" aria-pressed="false">Pokreni 5:00</button></div></div>`:''}
 ${i%2===1?`<div class="ctl"><span class="lbl">Voda</span><div class="two-b"><button class="tg wa" data-a="w" data-i="${i}" aria-pressed="false">Čaša vode</button></div></div>`:''}
 </div><div class="pens"></div></article>`).join('');
   [...$('car').children].forEach(el=>{const q=s=>el.querySelector(s);cards.push({el,pick:q('.pick'),pill:q('.pill'),tm:q('.tm'),nav:q('.navl'),note:q('.note'),pens:q('.pens'),dy:q('[data-a=d][data-v=y]'),dn:q('[data-a=d][data-v=n]'),cy:q('[data-a=c][data-v=y]'),cn:q('[data-a=c][data-v=n]'),w:q('[data-a=w]')});});
@@ -1333,6 +1336,17 @@ function cheers(b){
   card.appendChild(c);setTimeout(()=>c.remove(),1550);
 }
 
+/* 5-minute stopwatch for the "Za šankom" challenge; lives only in this tab */
+const tmr={end:0,iv:0};
+function paintTimer(){
+  const b=document.querySelector('[data-a=tmr]');if(!b)return;
+  if(!tmr.end){setText(b,'Pokreni 5:00');setAttr(b,'aria-pressed',false);return;}
+  const left=Math.max(0,tmr.end-Date.now()),s=Math.ceil(left/1000);
+  setAttr(b,'aria-pressed',true);
+  setText(b,left>0?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · zaustavi`:'Vrijeme je isteklo · ispočetka');
+  if(left<=0&&tmr.iv){clearInterval(tmr.iv);tmr.iv=0;buzz([90,60,90]);clink();toast('5 minuta je prošlo. Je li čaša prazna?');}
+}
+
 /* ---------- events ---------- */
 let hrsRaf=0;
 document.addEventListener('click',async e=>{
@@ -1348,6 +1362,7 @@ document.addEventListener('click',async e=>{
   if(a==='snd'){if(SND.play){SND.pref=false;musicOff();}else{SND.pref=true;musicOn();}try{localStorage.setItem('bb12-snd',SND.pref?'1':'0')}catch(e){}paintSnd();return;}
   if(a==='mz'){const bx=mapBox();if(bx)mapZoomAt([bx.clientWidth/2,bx.clientHeight/2],MV.w*(b.dataset.v==='1'?.6:1.65));return;}
   if(a==='mfit'){mapFit();mapApply();return;}
+  if(a==='tmr'){if(tmr.end){clearInterval(tmr.iv);tmr.iv=0;tmr.end=0;}else{tmr.end=Date.now()+300000;clearInterval(tmr.iv);tmr.iv=setInterval(paintTimer,250);buzz(15);}paintTimer();return;}
   if(a==='tab'||a==='nav'){nav(b.dataset.v,{to:b.dataset.to||null});return;}
   if(a==='sos'){nav('pravila',{to:'sosP'});return;}
   if(a==='go'){goTo(i);return;}
