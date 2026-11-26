@@ -73,7 +73,7 @@ button.danger{background:var(--j);border-color:var(--j);color:var(--dark)}
 .tg.wa[aria-pressed=true]{background:var(--b);border-color:var(--b)}
 .tg.pop{animation:pop .42s var(--spring)}
 @keyframes pop{0%{transform:scale(.92)}55%{transform:scale(1.05)}100%{transform:none}}
-input[type=number],input[type=time],input[type=text]{font:16px var(--text);color:var(--ink);background:var(--pan2);border:1.5px solid var(--line);border-radius:12px;min-height:46px;padding:0 12px;width:100%;transition:border-color .2s,box-shadow .2s}
+input[type=number],input[type=time],input[type=text],input[type=password]{font:16px var(--text);color:var(--ink);background:var(--pan2);border:1.5px solid var(--line);border-radius:12px;min-height:46px;padding:0 12px;width:100%;transition:border-color .2s,box-shadow .2s}
 input:focus{border-color:var(--v);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--v) 28%,transparent)}
 input::placeholder{color:var(--mute);opacity:.7}
 input[type=range]{width:100%;accent-color:var(--v);min-height:44px;margin:0}
@@ -256,6 +256,10 @@ input[type=range]{width:100%;accent-color:var(--v);min-height:44px;margin:0}
 .mapctl button{width:40px;height:40px;min-height:0;padding:0;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--pan) 90%,transparent);font:400 24px/1 var(--display)}
 .mapctl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .topbtns{display:flex;align-items:center;gap:8px}
+.seg.wide{display:flex}
+.seg.wide button{flex:1}
+.linkbtn{display:inline;min-height:0;padding:0;border:0;border-radius:0;color:var(--b);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.linkbtn:active{transform:none}
 @media(max-width:520px){.eb2{display:none}}
 .homebtn{width:40px;height:40px;min-height:0;padding:0;display:grid;place-items:center;border-color:rgba(255,255,255,.85);color:#fff}
 .homebtn:hover{background:rgba(255,255,255,.12);border-color:#fff}
@@ -303,7 +307,7 @@ body.introon{overflow:hidden}
 @keyframes titlePop{from{opacity:0;transform:scale(.6) translateY(20px)}to{opacity:1;transform:none}}
 .isub{font-weight:800;font-size:18px;color:#fff;animation:fadeUp .6s var(--ease) .55s both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.istep{width:100%;display:grid;gap:12px;margin-top:14px;padding:18px;border-radius:22px;border:1px solid rgba(255,255,255,.16);background:color-mix(in srgb,var(--bg) 58%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fadeUp .5s var(--ease) .7s both}
+.istep{width:100%;display:grid;gap:12px;margin-top:14px;padding:18px;border-radius:22px;border:1px solid rgba(255,255,255,.16);background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fadeUp .5s var(--ease) .7s both}
 .istep .fld,.istep .rform{text-align:left}
 .iq{font-weight:700;font-size:17px}
 .ibtns{display:grid;gap:10px}
@@ -462,6 +466,17 @@ details[open]>.dbody{animation:enter .35s var(--ease)}
     <div class="istep" id="iNo" hidden>
       <p class="iq">Onda Krigla mora pričekati. Vrati se kad napuniš 18, a do tad topla čokolada i Sam u kući.</p>
       <button class="ighost" data-a="age-back">Natrag</button>
+    </div>
+    <div class="istep" id="iAuth" hidden>
+      <div class="seg wide" role="group" aria-label="Prijava ili registracija"><button data-a="auth-tab" data-v="in" aria-pressed="true">Prijava</button><button data-a="auth-tab" data-v="up" aria-pressed="false">Registracija</button></div>
+      <form class="rform" id="authF" novalidate>
+        <div class="fld"><label for="au-n">Korisničko ime</label><input id="au-n" type="text" maxlength="24" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="npr. Ivek"></div>
+        <div class="fld"><label for="au-p">Lozinka</label><input id="au-p" type="password" autocomplete="current-password" placeholder="barem 4 znaka"></div>
+        <div class="fld" id="au-p2w" hidden><label for="au-p2">Ponovi lozinku</label><input id="au-p2" type="password" autocomplete="new-password"></div>
+        <p class="err" id="au-err" role="alert"></p>
+        <button class="primary ibig" type="submit" id="au-go">Prijavi se</button>
+      </form>
+      <p class="small">Za sad se računi spremaju samo na ovom uređaju.</p>
     </div>
     <div class="istep" id="iRoom" hidden><div class="rform" id="iRoomBody"></div></div>
   </div>
@@ -782,9 +797,23 @@ function migrate(o){
   if(!Array.isArray(s.pen))s.pen=[];
   return s;
 }
+/* local player accounts: for now kept only on this device. Passwords are stored as salted PBKDF2 hashes */
+const AKEY='bb12-accts',MEKEY='bb12-me';
+const accts=()=>{try{const o=JSON.parse(localStorage.getItem(AKEY)||'{}');return o&&o.users&&typeof o.users==='object'?o:{users:{}};}catch(e){return{users:{}};}};
+let ACC=null;
+try{const me=localStorage.getItem(MEKEY),u=me&&accts().users[me];if(u&&u.aid)ACC={id:me,n:u.n,aid:u.aid};}catch(e){}
+const stKey=()=>ACC?KEY+'@'+ACC.aid:KEY;
 let S=blank();
-try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&Array.isArray(o.pubs)&&o.pubs.length===12)S=migrate(o);}}catch(e){}
-const save=()=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sync();};
+/* each player has their own night; the first account made on a device takes over the progress saved before accounts existed */
+function loadState(){
+  let o=null;
+  try{let raw=localStorage.getItem(stKey());
+    if(!raw&&ACC){raw=localStorage.getItem(KEY);if(raw){localStorage.setItem(stKey(),raw);localStorage.removeItem(KEY);}}
+    if(raw)o=JSON.parse(raw);}catch(e){}
+  S=o&&Array.isArray(o.pubs)&&o.pubs.length===12?migrate(o):blank();
+}
+loadState();
+const save=()=>{S.at=Date.now();try{localStorage.setItem(stKey(),JSON.stringify(S))}catch(e){}sync();};
 
 /* ---------- account and party (filled in by connect) ---------- */
 const A={st:'load',uid:null,name:'',nick:'',db:null,user:null,code:null,party:null,members:[],err:'',subs:[],busy:false,tmo:null};
@@ -1042,12 +1071,14 @@ function paintPen(){
 }
 let acctKey='';
 function paintAcct(){
-  const key=[A.st,A.name,!!window.claude].join('|');if(key===acctKey)return;acctKey=key;const el=$('acct');
-  const h='<h3>Račun</h3>';
-  if(A.st==='load'){el.innerHTML=h+'<p class="small">Spajam se na račun…</p>';return;}
-  if(A.st==='off'){el.innerHTML=h+(window.claude?'<p class="small">Nisi prijavljen u Claude, pa se profil i noć spremaju samo na ovom uređaju.</p>':'<p class="small">Stranica je otvorena izvan claude.ai, pa se profil i noć spremaju samo na ovom uređaju.</p>');return;}
-  if(A.st==='ro'){el.innerHTML=h+`<p class="small">Račun: <b>${esc(A.name||'prijavljen')}</b>. Na ovoj stranici možeš samo gledati, profil se sprema na ovom uređaju.</p>`;return;}
-  el.innerHTML=h+`<p class="small">Račun: <b>${esc(A.name||'prijavljen')}</b>. Profil i noć se spremaju na račun, vidiš ih na svakom uređaju.</p><div class="fld"><label for="nick">Tvoje ime u ekipi</label><input id="nick" type="text" maxlength="24" placeholder="npr. Ivek" value="${esc(A.nick)}" autocomplete="off"></div>`;
+  const key=[A.st,A.name,!!window.claude,ACC?ACC.id:''].join('|');if(key===acctKey)return;acctKey=key;const el=$('acct');
+  const me=ACC?`<div class="ph"><div><span class="eyebrow mute">Igrač</span><h3>${esc(ACC.n)}</h3></div><button class="ghost" data-a="logout">Odjavi se</button></div><p class="small">Račun igrača za sad je spremljen samo na ovom uređaju.</p>`:'<h3>Račun</h3>';
+  let cl;
+  if(A.st==='load')cl='<p class="small">Spajam se na Claude račun…</p>';
+  else if(A.st==='off')cl=window.claude?'<p class="small">Nisi prijavljen u Claude, pa se noć sprema samo na ovom uređaju.</p>':'<p class="small">Krigla je otvorena izvan claude.ai, pa se noć sprema samo na ovom uređaju.</p>';
+  else if(A.st==='ro')cl=`<p class="small">Claude račun: <b>${esc(A.name||'prijavljen')}</b>. Na ovoj stranici možeš samo gledati.</p>`;
+  else cl=`<p class="small">Claude račun: <b>${esc(A.name||'prijavljen')}</b>. Noć se sprema i na Claude račun, pa je vidiš na svakom uređaju.</p><div class="fld"><label for="nick">Tvoje ime u sobi</label><input id="nick" type="text" maxlength="24" placeholder="npr. Ivek" value="${esc(A.nick||(ACC?ACC.n:''))}" autocomplete="off"></div>`;
+  el.innerHTML=me+cl;
 }
 function refresh(){P=plan();paintStatus();paintDoors();paintCards();paintPicks();paintRoute();paintMap();paintNav();paintRoom();paintPlaces();paintCalc();paintPen();paintMug();paintAcct();lastRoomKey=roomKey();}
 function roomChanged(){if(roomKey()!==lastRoomKey)refresh();}
@@ -1146,10 +1177,17 @@ const mkWriter=()=>{let busy=false,pend=null,last='',tm=null;
   w.prime=js=>{last=js;};w.cancel=()=>{clearTimeout(tm);pend=null;};
   return w;};
 const wNight=mkWriter(),wMem=mkWriter(),wParty=mkWriter();
-const nightRef=()=>A.db.doc('data/users/'+A.uid+'/night');
+const nightRef=()=>A.db.doc('data/users/'+A.uid+'/'+(ACC?'n-'+ACC.aid:'night'));
 const memRef=()=>A.db.doc('members/'+A.uid);
-const memberBody=()=>{const g=prog();return{party:A.code,nick:A.nick,d:g.d,c:g.c,p:g.p,pt:g.pt,fill:+g.fill.toFixed(3),hot:over(),out:!!S.out,cur:g.cur};};
-function sync(){if(A.st!=='ok'||!A.db)return;wNight(nightRef(),{state:S,at:S.at||0});if(A.code)wMem(memRef(),memberBody());}
+const memberBody=()=>{const g=prog();return{party:A.code,nick:A.nick||(ACC?ACC.n:''),d:g.d,c:g.c,p:g.p,pt:g.pt,fill:+g.fill.toFixed(3),hot:over(),out:!!S.out,cur:g.cur};};
+function sync(){if(A.st!=='ok'||!A.db)return;if(ACC)wNight(nightRef(),{state:S,at:S.at||0});if(A.code)wMem(memRef(),memberBody());}
+async function pullNight(){
+  if(!A.db||!A.uid||!ACC)return;
+  try{const sn=await nightRef().get();const d=sn.exists?sn.data():null;
+    if(d&&d.state&&Array.isArray(d.state.pubs)&&d.state.pubs.length===12){
+      if((+d.at||0)>(S.at||0)){S=migrate(JSON.parse(JSON.stringify(d.state)));S.at=+d.at||0;try{localStorage.setItem(stKey(),JSON.stringify(S))}catch(e){}refresh();}
+      wNight.prime(JSON.stringify({state:S,at:S.at||0}));}}catch(e){}
+}
 function writeErr(e){const c=e&&e.code;if(c==='invalid_argument')A.st='ro';else if(c==='quota_exceeded')A.err='Baza stranice je puna. Javi vlasniku stranice.';else if(c==='revoked')A.st='off';else return;shell();paintAcct();refresh();}
 let connected=false;
 async function connect(){
@@ -1166,10 +1204,7 @@ async function connect(){
   try{const me=await user.me();A.name=(me&&me.name)||'';}catch(e){}
   let cw=null;try{cw=await user.can('data.write');}catch(e){}
   if(cw===false){A.st='ro';shell();paintAcct();refresh();return;}
-  try{const sn=await nightRef().get();const d=sn.exists?sn.data():null;
-    if(d&&d.state&&Array.isArray(d.state.pubs)&&d.state.pubs.length===12){
-      if((+d.at||0)>(S.at||0)){S=migrate(JSON.parse(JSON.stringify(d.state)));S.at=+d.at||0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-      wNight.prime(JSON.stringify({state:S,at:S.at||0}));}}catch(e){}
+  await pullNight();
   try{const sn=await memRef().get();const d=sn.exists?sn.data():null;
     if(d&&typeof d.party==='string'&&CODE_RE.test(d.party)){A.code=d.party;A.nick=typeof d.nick==='string'?d.nick.slice(0,24):'';}}catch(e){}
   A.st='ok';
@@ -1276,8 +1311,9 @@ let ageOk=false,ageNo=false,solo=false;
 try{ageOk=localStorage.getItem('bb12-18')==='1';}catch(e){}
 try{solo=sessionStorage.getItem('bb12-solo')==='1';}catch(e){}
 let introForce=false;
-const introWanted=()=>introForce||!ageOk||(!solo&&!A.code);
-function introRoomHTML(){
+const introWanted=()=>introForce||!ageOk||!ACC||(!solo&&!A.code);
+function introRoomHTML(){return (ACC?`<p class="small">Igrač: <b>${esc(ACC.n)}</b> · <button class="linkbtn" data-a="logout">Odjavi se</button></p>`:'')+introRoomInner();}
+function introRoomInner(){
   const so='<button class="ighost" data-a="solo">Igraj bez sobe</button>';
   if(A.st==='load')return '<p class="iq">Spajam se na račun…</p>'+so;
   if(A.st!=='ok')return `<p class="iq">${window.claude?'Sobe rade kad si prijavljen u Claude i imaš pristup stranici.':'Sobe rade samo kad je Krigla otvorena na claude.ai.'} Bez sobe sve ostalo radi normalno.</p>`+so;
@@ -1287,8 +1323,8 @@ function introRoomHTML(){
 }
 function paintIntro(){
   const el=$('intro');if(!el)return;
-  setHidden($('iAge'),ageOk||ageNo);setHidden($('iNo'),ageOk||!ageNo);setHidden($('iRoom'),!ageOk);
-  if(ageOk){const box=$('iRoomBody'),k=keepInputs(box);setHTML(box,introRoomHTML());restoreInputs(box,k);}
+  setHidden($('iAge'),ageOk||ageNo);setHidden($('iNo'),ageOk||!ageNo);setHidden($('iAuth'),!ageOk||!!ACC);setHidden($('iRoom'),!ageOk||!ACC);
+  if(ageOk&&ACC){const box=$('iRoomBody'),k=keepInputs(box);setHTML(box,introRoomHTML());restoreInputs(box,k);}
   if(introWanted()){if(el.hidden||el.classList.contains('out')){clearTimeout(el._t);el.classList.remove('out');el.hidden=false;document.body.classList.add('introon');}}
   else if(!el.hidden&&!el.classList.contains('out')){document.body.classList.remove('introon');musicOff();
     if(booting||reduce())el.hidden=true;else{el.classList.add('out');el._t=setTimeout(()=>{el.hidden=true;el.classList.remove('out');},450);}}
@@ -1336,6 +1372,49 @@ function cheers(b){
   card.appendChild(c);setTimeout(()=>c.remove(),1550);
 }
 
+/* ---------- login and register (local for now) ---------- */
+let authMode='in';
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function pwHash(pw,salt){const en=new TextEncoder(),k=await crypto.subtle.importKey('raw',en.encode(pw),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:en.encode(salt),iterations:120000,hash:'SHA-256'},k,256));}
+async function nameId(n){return hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('krigla:'+n))).slice(0,16);}
+function paintAuth(){
+  document.querySelectorAll('[data-a="auth-tab"]').forEach(b=>setAttr(b,'aria-pressed',b.dataset.v===authMode));
+  setHidden($('au-p2w'),authMode!=='up');setText($('au-go'),authMode==='up'?'Registriraj se':'Prijavi se');
+  $('au-p').setAttribute('autocomplete',authMode==='up'?'new-password':'current-password');setText($('au-err'),'');
+}
+function loginAs(key,u,isNew){
+  ACC={id:key,n:u.n,aid:u.aid};try{localStorage.setItem(MEKEY,key);}catch(e){}
+  loadState();$('au-p').value='';$('au-p2').value='';if(!A.nick)A.nick=u.n;
+  acctKey='';refresh();shell(true);paintAcct();pullNight();if(A.code)sync();
+  toast(isNew?`Račun je napravljen. Bok, ${u.n}!`:`Bok, ${u.n}!`);paintIntro();
+}
+function logout(){
+  wNight.cancel();ACC=null;try{localStorage.removeItem(MEKEY);}catch(e){}
+  introForce=false;authMode='in';paintAuth();acctKey='';paintAcct();paintIntro();toast('Odjavio si se.');
+}
+$('authF').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const n=$('au-n').value.trim().normalize('NFC'),p=$('au-p').value,err=$('au-err'),go=$('au-go');setText(err,'');
+  if(n.length<2){setText(err,'Korisničko ime mora imati barem 2 znaka.');return;}
+  if(p.length<4){setText(err,'Lozinka mora imati barem 4 znaka.');return;}
+  if(!(window.crypto&&crypto.subtle)){setText(err,'Ovaj preglednik ne može sigurno spremiti lozinku. Probaj drugi preglednik.');return;}
+  const key=n.toLowerCase(),db=accts();go.disabled=true;
+  try{
+    if(authMode==='up'){
+      if(p!==$('au-p2').value){setText(err,'Lozinke se ne podudaraju.');return;}
+      if(db.users[key]){setText(err,'To ime je već zauzeto na ovom uređaju. Prijavi se ili odaberi drugo.');return;}
+      const salt=hex(crypto.getRandomValues(new Uint8Array(16)));
+      const u={n,salt,h:await pwHash(p,salt),aid:await nameId(key),at:Date.now()};
+      db.users[key]=u;localStorage.setItem(AKEY,JSON.stringify(db));loginAs(key,u,true);
+    }else{
+      const u=db.users[key];
+      if(!u||await pwHash(p,u.salt)!==u.h){setText(err,'Krivo korisničko ime ili lozinka.');return;}
+      loginAs(key,u,false);
+    }
+  }catch(x){setText(err,'Spremanje nije uspjelo. Provjeri da preglednik dopušta lokalnu pohranu podataka.');}
+  finally{go.disabled=false;}
+});
+
 /* 5-minute stopwatch for the "Za šankom" challenge; lives only in this tab */
 const tmr={end:0,iv:0};
 function paintTimer(){
@@ -1358,6 +1437,8 @@ document.addEventListener('click',async e=>{
   if(a==='age-back'){ageNo=false;paintIntro();return;}
   if(a==='solo'){solo=true;introForce=false;try{sessionStorage.setItem('bb12-solo','1')}catch(e){}paintIntro();return;}
   if(a==='home'){introForce=true;paintIntro();musicOn();return;}
+  if(a==='auth-tab'){authMode=b.dataset.v==='up'?'up':'in';paintAuth();$('au-n').focus();return;}
+  if(a==='logout'){logout();return;}
   if(a==='intro-go'){introForce=false;paintIntro();return;}
   if(a==='snd'){if(SND.play){SND.pref=false;musicOff();}else{SND.pref=true;musicOn();}try{localStorage.setItem('bb12-snd',SND.pref?'1':'0')}catch(e){}paintSnd();return;}
   if(a==='mz'){const bx=mapBox();if(bx)mapZoomAt([bx.clientWidth/2,bx.clientHeight/2],MV.w*(b.dataset.v==='1'?.6:1.65));return;}

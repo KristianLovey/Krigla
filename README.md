@@ -18,7 +18,7 @@ Za mobitel: stavi mapu na bilo koji statički hosting (Netlify, GitHub Pages, Cl
 
 ## Kako je složeno (sve u `<script>` na dnu)
 
-- Naslovna (`#intro`): 18+ provjera, Jingle Bells sintetiziran preko Web Audio (`SND`, kreće tek nakon tapa), izbor sobe ili igra bez sobe. Prikazuje se dok nisi u sobi.
+- Naslovna (`#intro`): 18+ provjera, prijava i registracija igrača (`ACC`, računi u `localStorage` pod `bb12-accts`, lozinke kao PBKDF2 sažetak sa soli; svaki igrač ima svoju noć pod `bb12-v1@<aid>`), Jingle Bells sintetiziran preko Web Audio (`SND`, kreće tek nakon tapa), izbor sobe ili igra bez sobe. Prikazuje se dok nisi u sobi.
 - Pet ekrana (`#birtije`, `#ruta`, `#ekipa` = Soba, `#profil`, `#pravila`) iza donje trake. Hash u adresi bira ekran, pa se može poslati link ravno na `#ekipa`.
 - `build()` jednom složi vratašca, kartice, točkice i vozni red. Nakon toga `refresh()` samo osvježava postojeće elemente (`paint*` funkcije), ništa se ne crta ispočetka, pa animacije i fokus ostaju glatki.
 - `keyed()` drži liste (kazne, ekipa) po ključu: novi red uđe s animacijom, ostali se ne diraju, a ljestvica ekipe klizne kad se poredak promijeni.
