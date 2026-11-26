@@ -1,7 +1,7 @@
 {
-  "name": "12 božićnih birtija",
-  "short_name": "12 birtija",
-  "description": "Ruta, challenge, kazne i krigla za jednu božićnu noć po Zagrebu.",
+  "name": "Krigla",
+  "short_name": "Krigla",
+  "description": "Krigla: priča o 12 božićnih birtija. Ruta, challenge, kazne i krigla za jednu noć po Zagrebu.",
   "lang": "hr",
   "start_url": "./#birtije",
   "scope": "./",

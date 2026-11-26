@@ -1,6 +1,6 @@
-# 12 božićnih birtija
+# Krigla
 
-Web aplikacija za jednu božićnu noć po Zagrebu: 12 birtija s challengeima, kazne, krigla koja se puni, procjena promila i zajednička ruta za ekipu. Nema builda ni dependencyja.
+Priča o 12 božićnih birtija. Web aplikacija za jednu božićnu noć po Zagrebu: 12 birtija s challengeima, kazne, krigla koja se puni, procjena promila i zajednička ruta za ekipu. Nema builda ni dependencyja.
 
 Živa verzija s ekipom: https://claude.ai/artifact/MkSRPRjqBWBbWgvTbwTQTT
 
@@ -18,12 +18,13 @@ Za mobitel: stavi mapu na bilo koji statički hosting (Netlify, GitHub Pages, Cl
 
 ## Kako je složeno (sve u `<script>` na dnu)
 
-- Pet ekrana (`#birtije`, `#ruta`, `#ekipa`, `#profil`, `#pravila`) iza donje trake. Hash u adresi bira ekran, pa se može poslati link ravno na `#ekipa`.
+- Naslovna (`#intro`): 18+ provjera, Jingle Bells sintetiziran preko Web Audio (`SND`, kreće tek nakon tapa), izbor sobe ili igra bez sobe. Prikazuje se dok nisi u sobi.
+- Pet ekrana (`#birtije`, `#ruta`, `#ekipa` = Soba, `#profil`, `#pravila`) iza donje trake. Hash u adresi bira ekran, pa se može poslati link ravno na `#ekipa`.
 - `build()` jednom složi vratašca, kartice, točkice i vozni red. Nakon toga `refresh()` samo osvježava postojeće elemente (`paint*` funkcije), ništa se ne crta ispočetka, pa animacije i fokus ostaju glatki.
 - `keyed()` drži liste (kazne, ekipa) po ključu: novi red uđe s animacijom, ostali se ne diraju, a ljestvica ekipe klizne kad se poredak promijeni.
 - `goTo()` i `navLock`: kad se kartica mijenja programski, točkice i vratašca odmah skoče na cilj i ne trepću kroz kartice između.
 - `sheet()`: donji list za kazne i potvrde (reset, napuštanje ekipe, predložena ruta). `toast()`: kratke poruke.
-- Karta na ekranu Ruta: centar Zagreba nacrtan iz OpenStreetMap podataka kao SVG ugrađen u stranicu (claude.ai ne dopušta Google Maps iframe ni vanjske pločice karte). `MAPK` drži projekciju, `GEO` koordinate predloženih birtija po Google place ID-u. Birtije kojima je zalijepljen puni Google Maps link ili koordinate crtaju se na svojoj lokaciji.
+- Karta na ekranu Ruta: centar Zagreba nacrtan iz OpenStreetMap podataka kao SVG ugrađen u stranicu (claude.ai ne dopušta Google Maps iframe ni vanjske pločice karte). `MAPK` drži projekciju, `GEO` koordinate predloženih birtija po Google place ID-u, `FIX` lokaciju za Savu. Karta se povlači, zumira prstima, kotačićem, dvostrukim tapom ili gumbima (`MV` je stanje pogleda). Birtije kojima je zalijepljen puni Google Maps link ili koordinate crtaju se na svojoj lokaciji.
 
 ## Podaci
 
